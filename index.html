@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Very Important Question</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #1c3550;
+        }
+
+        button {
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            padding: 13px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 15px;
+        }
+
+        #yes {
+            background-color: #ffffff;
+            color: #1c3550;
+        }
+
+        #no {
+            background-color: #ffffff;
+            color: #1c3550;
+            position: absolute;
+        }
+
+        #page2 {
+            display: none;
+        }
+
+        .paris {
+            font-size: 48px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page" id="page1">
+        <h1>Do you love your child?</h1>
+
+        <button id="yes" onclick="showParis()">YES ❤️</button>
+
+        <button id="no">NO</button>
+    </div>
+
+    <div class="page" id="page2">
+        <h1 class="paris">🇫🇷</h1>
+        <h1>Take him to Paris.</h1>
+        <p>He deserves a trip to the City of Love!</p>
+    </div>
+
+    <script>
+        const noButton = document.getElementById("no");
+
+        function moveButton() {
+            const maxX = window.innerWidth - noButton.offsetWidth;
+            const maxY = window.innerHeight - noButton.offsetHeight;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noButton.style.left = x + "px";
+            noButton.style.top = y + "px";
+        }
+
+        noButton.addEventListener("mouseenter", moveButton);
+        noButton.addEventListener("touchstart", function(event) {
+            event.preventDefault();
+            moveButton();
+        });
+
+        function showParis() {
+            document.getElementById("page1").style.display = "none";
+            document.getElementById("page2").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
